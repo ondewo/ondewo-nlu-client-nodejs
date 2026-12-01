@@ -2665,6 +2665,11 @@ export class SessionStep extends jspb.Message {
     getLlmTelemetryReport(): LlmTelemetryReport | undefined;
     setLlmTelemetryReport(value?: LlmTelemetryReport): SessionStep;
 
+    hasInterruption(): boolean;
+    clearInterruption(): void;
+    getInterruption(): SessionStepInterruption | undefined;
+    setInterruption(value?: SessionStepInterruption): SessionStep;
+
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): SessionStep.AsObject;
     static toObject(includeInstance: boolean, msg: SessionStep): SessionStep.AsObject;
@@ -2688,6 +2693,62 @@ export namespace SessionStep {
         modifiedBy: string,
         audioFileResourcesList: Array<AudioFileResource.AsObject>,
         llmTelemetryReport?: LlmTelemetryReport.AsObject,
+        interruption?: SessionStepInterruption.AsObject,
+    }
+}
+
+export class SessionStepInterruption extends jspb.Message { 
+    getInterrupted(): boolean;
+    setInterrupted(value: boolean): SessionStepInterruption;
+    getCancelled(): boolean;
+    setCancelled(value: boolean): SessionStepInterruption;
+    getPhase(): SessionStepInterruptionPhase;
+    setPhase(value: SessionStepInterruptionPhase): SessionStepInterruption;
+    getTurnInterruptionReason(): TurnInterruptionReason;
+    setTurnInterruptionReason(value: TurnInterruptionReason): SessionStepInterruption;
+    getHeardReportRevision(): number;
+    setHeardReportRevision(value: number): SessionStepInterruption;
+    getHeardTextPrecision(): HeardTextPrecision;
+    setHeardTextPrecision(value: HeardTextPrecision): SessionStepInterruption;
+    getHeardCharCount(): number;
+    setHeardCharCount(value: number): SessionStepInterruption;
+    getTotalCharCount(): number;
+    setTotalCharCount(value: number): SessionStepInterruption;
+    getGeneratedText(): string;
+    setGeneratedText(value: string): SessionStepInterruption;
+    clearToolsInFlightList(): void;
+    getToolsInFlightList(): Array<string>;
+    setToolsInFlightList(value: Array<string>): SessionStepInterruption;
+    addToolsInFlight(value: string, index?: number): string;
+    getSkippedSipTriggerCount(): number;
+    setSkippedSipTriggerCount(value: number): SessionStepInterruption;
+    getCallerOverlapDurationInS(): number;
+    setCallerOverlapDurationInS(value: number): SessionStepInterruption;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): SessionStepInterruption.AsObject;
+    static toObject(includeInstance: boolean, msg: SessionStepInterruption): SessionStepInterruption.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: SessionStepInterruption, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): SessionStepInterruption;
+    static deserializeBinaryFromReader(message: SessionStepInterruption, reader: jspb.BinaryReader): SessionStepInterruption;
+}
+
+export namespace SessionStepInterruption {
+    export type AsObject = {
+        interrupted: boolean,
+        cancelled: boolean,
+        phase: SessionStepInterruptionPhase,
+        turnInterruptionReason: TurnInterruptionReason,
+        heardReportRevision: number,
+        heardTextPrecision: HeardTextPrecision,
+        heardCharCount: number,
+        totalCharCount: number,
+        generatedText: string,
+        toolsInFlightList: Array<string>,
+        skippedSipTriggerCount: number,
+        callerOverlapDurationInS: number,
     }
 }
 
@@ -5913,6 +5974,8 @@ export enum HeardTextPrecision {
     HEARD_TEXT_PRECISION_FULL = 2,
     HEARD_TEXT_PRECISION_ESTIMATED_SERVER = 3,
     HEARD_TEXT_PRECISION_PROPORTIONAL = 4,
+    HEARD_TEXT_PRECISION_SENTENCE_ALIGNED = 5,
+    HEARD_TEXT_PRECISION_WORD_TIMED = 6,
 }
 
 export enum TurnControlAckStatus {
@@ -5965,6 +6028,12 @@ export enum AudioEncoding {
     AUDIO_ENCODING_AMR_WB = 5,
     AUDIO_ENCODING_OGG_OPUS = 6,
     AUDIO_ENCODING_SPEEX_WITH_HEADER_BYTE = 7,
+}
+
+export enum SessionStepInterruptionPhase {
+    SESSION_STEP_INTERRUPTION_PHASE_UNSPECIFIED = 0,
+    SESSION_STEP_INTERRUPTION_PHASE_GENERATING = 1,
+    SESSION_STEP_INTERRUPTION_PHASE_FINISHED = 2,
 }
 
 export enum ComparisonOperator {

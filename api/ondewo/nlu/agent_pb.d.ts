@@ -257,6 +257,8 @@ export class CreateAgentRequest extends jspb.Message {
     setAgent(value?: Agent): CreateAgentRequest;
     getAgentView(): AgentView;
     setAgentView(value: AgentView): CreateAgentRequest;
+    getSkipSystemEntities(): boolean;
+    setSkipSystemEntities(value: boolean): CreateAgentRequest;
 
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): CreateAgentRequest.AsObject;
@@ -272,6 +274,7 @@ export namespace CreateAgentRequest {
     export type AsObject = {
         agent?: Agent.AsObject,
         agentView: AgentView,
+        skipSystemEntities: boolean,
     }
 }
 
