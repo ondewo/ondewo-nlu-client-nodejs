@@ -73,6 +73,8 @@ interface ISessionsService extends grpc.ServiceDefinition<grpc.UntypedServiceImp
     deleteAudioFiles: ISessionsService_IDeleteAudioFiles;
     getAudioFileOfSession: ISessionsService_IGetAudioFileOfSession;
     listAudioFiles: ISessionsService_IListAudioFiles;
+    listLlmAgentTeamRuns: ISessionsService_IListLlmAgentTeamRuns;
+    getLlmAgentTeamConfigSnapshot: ISessionsService_IGetLlmAgentTeamConfigSnapshot;
 }
 
 interface ISessionsService_IDetectIntent extends grpc.MethodDefinition<ondewo_nlu_session_pb.DetectIntentRequest, ondewo_nlu_session_pb.DetectIntentResponse> {
@@ -552,6 +554,24 @@ interface ISessionsService_IListAudioFiles extends grpc.MethodDefinition<ondewo_
     responseSerialize: grpc.serialize<ondewo_nlu_session_pb.ListAudioFilesResponse>;
     responseDeserialize: grpc.deserialize<ondewo_nlu_session_pb.ListAudioFilesResponse>;
 }
+interface ISessionsService_IListLlmAgentTeamRuns extends grpc.MethodDefinition<ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest, ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse> {
+    path: "/ondewo.nlu.Sessions/ListLlmAgentTeamRuns";
+    requestStream: false;
+    responseStream: false;
+    requestSerialize: grpc.serialize<ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest>;
+    requestDeserialize: grpc.deserialize<ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest>;
+    responseSerialize: grpc.serialize<ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse>;
+    responseDeserialize: grpc.deserialize<ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse>;
+}
+interface ISessionsService_IGetLlmAgentTeamConfigSnapshot extends grpc.MethodDefinition<ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest, ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot> {
+    path: "/ondewo.nlu.Sessions/GetLlmAgentTeamConfigSnapshot";
+    requestStream: false;
+    responseStream: false;
+    requestSerialize: grpc.serialize<ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest>;
+    requestDeserialize: grpc.deserialize<ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest>;
+    responseSerialize: grpc.serialize<ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot>;
+    responseDeserialize: grpc.deserialize<ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot>;
+}
 
 export const SessionsService: ISessionsService;
 
@@ -609,6 +629,8 @@ export interface ISessionsServer {
     deleteAudioFiles: grpc.handleUnaryCall<ondewo_nlu_session_pb.DeleteAudioFilesRequest, ondewo_nlu_session_pb.DeleteAudioFilesResponse>;
     getAudioFileOfSession: grpc.handleUnaryCall<ondewo_nlu_session_pb.GetAudioFileOfSessionRequest, ondewo_nlu_session_pb.AudioFileResource>;
     listAudioFiles: grpc.handleUnaryCall<ondewo_nlu_session_pb.ListAudioFilesRequest, ondewo_nlu_session_pb.ListAudioFilesResponse>;
+    listLlmAgentTeamRuns: grpc.handleUnaryCall<ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest, ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse>;
+    getLlmAgentTeamConfigSnapshot: grpc.handleUnaryCall<ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest, ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot>;
 }
 
 export interface ISessionsClient {
@@ -771,6 +793,12 @@ export interface ISessionsClient {
     listAudioFiles(request: ondewo_nlu_session_pb.ListAudioFilesRequest, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListAudioFilesResponse) => void): grpc.ClientUnaryCall;
     listAudioFiles(request: ondewo_nlu_session_pb.ListAudioFilesRequest, metadata: grpc.Metadata, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListAudioFilesResponse) => void): grpc.ClientUnaryCall;
     listAudioFiles(request: ondewo_nlu_session_pb.ListAudioFilesRequest, metadata: grpc.Metadata, options: Partial<grpc.CallOptions>, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListAudioFilesResponse) => void): grpc.ClientUnaryCall;
+    listLlmAgentTeamRuns(request: ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse) => void): grpc.ClientUnaryCall;
+    listLlmAgentTeamRuns(request: ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest, metadata: grpc.Metadata, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse) => void): grpc.ClientUnaryCall;
+    listLlmAgentTeamRuns(request: ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest, metadata: grpc.Metadata, options: Partial<grpc.CallOptions>, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse) => void): grpc.ClientUnaryCall;
+    getLlmAgentTeamConfigSnapshot(request: ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot) => void): grpc.ClientUnaryCall;
+    getLlmAgentTeamConfigSnapshot(request: ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest, metadata: grpc.Metadata, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot) => void): grpc.ClientUnaryCall;
+    getLlmAgentTeamConfigSnapshot(request: ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest, metadata: grpc.Metadata, options: Partial<grpc.CallOptions>, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot) => void): grpc.ClientUnaryCall;
 }
 
 export class SessionsClient extends grpc.Client implements ISessionsClient {
@@ -933,4 +961,10 @@ export class SessionsClient extends grpc.Client implements ISessionsClient {
     public listAudioFiles(request: ondewo_nlu_session_pb.ListAudioFilesRequest, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListAudioFilesResponse) => void): grpc.ClientUnaryCall;
     public listAudioFiles(request: ondewo_nlu_session_pb.ListAudioFilesRequest, metadata: grpc.Metadata, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListAudioFilesResponse) => void): grpc.ClientUnaryCall;
     public listAudioFiles(request: ondewo_nlu_session_pb.ListAudioFilesRequest, metadata: grpc.Metadata, options: Partial<grpc.CallOptions>, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListAudioFilesResponse) => void): grpc.ClientUnaryCall;
+    public listLlmAgentTeamRuns(request: ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse) => void): grpc.ClientUnaryCall;
+    public listLlmAgentTeamRuns(request: ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest, metadata: grpc.Metadata, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse) => void): grpc.ClientUnaryCall;
+    public listLlmAgentTeamRuns(request: ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest, metadata: grpc.Metadata, options: Partial<grpc.CallOptions>, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse) => void): grpc.ClientUnaryCall;
+    public getLlmAgentTeamConfigSnapshot(request: ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot) => void): grpc.ClientUnaryCall;
+    public getLlmAgentTeamConfigSnapshot(request: ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest, metadata: grpc.Metadata, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot) => void): grpc.ClientUnaryCall;
+    public getLlmAgentTeamConfigSnapshot(request: ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest, metadata: grpc.Metadata, options: Partial<grpc.CallOptions>, callback: (error: grpc.ServiceError | null, response: ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot) => void): grpc.ClientUnaryCall;
 }

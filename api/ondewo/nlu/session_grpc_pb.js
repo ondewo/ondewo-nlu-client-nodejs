@@ -365,6 +365,17 @@ function deserialize_ondewo_nlu_GetLatestSessionReviewRequest(buffer_arg) {
   return ondewo_nlu_session_pb.GetLatestSessionReviewRequest.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
+function serialize_ondewo_nlu_GetLlmAgentTeamConfigSnapshotRequest(arg) {
+  if (!(arg instanceof ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest)) {
+    throw new Error('Expected argument of type ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_ondewo_nlu_GetLlmAgentTeamConfigSnapshotRequest(buffer_arg) {
+  return ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
 function serialize_ondewo_nlu_GetSessionFeedbackRequest(arg) {
   if (!(arg instanceof ondewo_nlu_session_pb.GetSessionFeedbackRequest)) {
     throw new Error('Expected argument of type ondewo.nlu.GetSessionFeedbackRequest');
@@ -572,6 +583,28 @@ function serialize_ondewo_nlu_ListLanguageCodesResponse(arg) {
 
 function deserialize_ondewo_nlu_ListLanguageCodesResponse(buffer_arg) {
   return ondewo_nlu_session_pb.ListLanguageCodesResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_ondewo_nlu_ListLlmAgentTeamRunsRequest(arg) {
+  if (!(arg instanceof ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest)) {
+    throw new Error('Expected argument of type ondewo.nlu.ListLlmAgentTeamRunsRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_ondewo_nlu_ListLlmAgentTeamRunsRequest(buffer_arg) {
+  return ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_ondewo_nlu_ListLlmAgentTeamRunsResponse(arg) {
+  if (!(arg instanceof ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse)) {
+    throw new Error('Expected argument of type ondewo.nlu.ListLlmAgentTeamRunsResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_ondewo_nlu_ListLlmAgentTeamRunsResponse(buffer_arg) {
+  return ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
 function serialize_ondewo_nlu_ListMatchedEntityTypesOfAllSessionsRequest(arg) {
@@ -891,6 +924,17 @@ function serialize_ondewo_nlu_ListUserIdsResponse(arg) {
 
 function deserialize_ondewo_nlu_ListUserIdsResponse(buffer_arg) {
   return ondewo_nlu_session_pb.ListUserIdsResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_ondewo_nlu_LlmAgentTeamConfigSnapshot(arg) {
+  if (!(arg instanceof ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot)) {
+    throw new Error('Expected argument of type ondewo.nlu.LlmAgentTeamConfigSnapshot');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_ondewo_nlu_LlmAgentTeamConfigSnapshot(buffer_arg) {
+  return ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
 function serialize_ondewo_nlu_PrepareWarmTransferIntroRequest(arg) {
@@ -1710,6 +1754,34 @@ listAudioFiles: {
     requestDeserialize: deserialize_ondewo_nlu_ListAudioFilesRequest,
     responseSerialize: serialize_ondewo_nlu_ListAudioFilesResponse,
     responseDeserialize: deserialize_ondewo_nlu_ListAudioFilesResponse,
+  },
+  // LLM agent team runs
+//
+// Lists the runs of LLM agent teams (AI Teams) of an agent, newest first, narrowed by an
+// LlmAgentTeamRunFilter. One run is one turn of a session that an LLM agent team answered.
+listLlmAgentTeamRuns: {
+    path: '/ondewo.nlu.Sessions/ListLlmAgentTeamRuns',
+    requestStream: false,
+    responseStream: false,
+    requestType: ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest,
+    responseType: ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse,
+    requestSerialize: serialize_ondewo_nlu_ListLlmAgentTeamRunsRequest,
+    requestDeserialize: deserialize_ondewo_nlu_ListLlmAgentTeamRunsRequest,
+    responseSerialize: serialize_ondewo_nlu_ListLlmAgentTeamRunsResponse,
+    responseDeserialize: deserialize_ondewo_nlu_ListLlmAgentTeamRunsResponse,
+  },
+  // Returns the LLM agent team configuration a run was executed with, by the run's
+// llm_agent_team_run_config_hash.
+getLlmAgentTeamConfigSnapshot: {
+    path: '/ondewo.nlu.Sessions/GetLlmAgentTeamConfigSnapshot',
+    requestStream: false,
+    responseStream: false,
+    requestType: ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest,
+    responseType: ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot,
+    requestSerialize: serialize_ondewo_nlu_GetLlmAgentTeamConfigSnapshotRequest,
+    requestDeserialize: deserialize_ondewo_nlu_GetLlmAgentTeamConfigSnapshotRequest,
+    responseSerialize: serialize_ondewo_nlu_LlmAgentTeamConfigSnapshot,
+    responseDeserialize: deserialize_ondewo_nlu_LlmAgentTeamConfigSnapshot,
   },
 };
 
